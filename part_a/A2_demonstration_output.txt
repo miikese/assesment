@@ -1,0 +1,150 @@
+Command: python3 src/A1_source_code.py --demo
+
+Campus Resource Management System
+=== REQUIRED DEMONSTRATION ===
+
+1. F001 borrows 2 laptops
+OK: Ada (F001) borrowed 2 Laptop(s). Available now: 8.
+Available R001: 8
+
+2. F002 borrows 3 keyboards
+OK: John (F002) borrowed 3 Keyboard(s). Available now: 2.
+Available R002: 2
+
+3. F001 returns 1 laptop
+OK: Ada (F001) returned 1 Laptop(s). Available now: 9.
+Available R001: 9
+
+4. F003 requests 4 headsets
+ERROR: Rejected: only 3 Headset unit(s) available, 4 requested.
+Available R003: 3
+Verified: inventory and loan records unchanged.
+
+5. F002 tries to return 4 keyboards
+ERROR: Rejected: John only has 3 Keyboard(s) on loan, cannot return 4.
+Available R002: 2
+Verified: inventory and loan records unchanged.
+
+6. Search for LAPtop
+ID      Name            Category        Total Available
+R001    Laptop          Electronics        10         9
+
+7. Generate the report
+=== REPORT ===
+Total units: 18
+Available units: 14
+Borrowed units: 4
+Low stock (fewer than 3 available):
+  Keyboard (R002): 2 available
+Most borrowed: Keyboard (R002) (3 unit(s) each)
+
+Additional invalid-input test: F001 requests 'abc' laptops
+ERROR: Rejected: quantity must be a positive integer.
+Verified: inventory and loan records unchanged.
+
+Final inventory:
+ID      Name            Category        Total Available
+R001    Laptop          Electronics        10         9
+R002    Keyboard        Accessories         5         2
+R003    Headset         Accessories         3         3
+
+Command: python3 -m unittest discover -s tests -v
+
+test_add_and_list_resource (test_campus_resource_management.CampusResourceTests.test_add_and_list_resource) ... ok
+test_borrow_all_available_stock (test_campus_resource_management.CampusResourceTests.test_borrow_all_available_stock) ... ok
+test_case_insensitive_search_and_category (test_campus_resource_management.CampusResourceTests.test_case_insensitive_search_and_category) ... ok
+test_demonstration_is_independent_of_other_sessions (test_campus_resource_management.CampusResourceTests.test_demonstration_is_independent_of_other_sessions) ... ok
+test_duplicate_ids_rejected (test_campus_resource_management.CampusResourceTests.test_duplicate_ids_rejected) ... ok
+test_excessive_and_other_fellow_returns_rejected (test_campus_resource_management.CampusResourceTests.test_excessive_and_other_fellow_returns_rejected) ... ok
+test_failed_save_can_be_retried_on_exit (test_campus_resource_management.CampusResourceTests.test_failed_save_can_be_retried_on_exit) ... ok
+test_insufficient_stock_rejected (test_campus_resource_management.CampusResourceTests.test_insufficient_stock_rejected) ... ok
+test_invalid_new_resource_rejected (test_campus_resource_management.CampusResourceTests.test_invalid_new_resource_rejected) ... ok
+test_invalid_saved_data_is_rejected_and_preserved (test_campus_resource_management.CampusResourceTests.test_invalid_saved_data_is_rejected_and_preserved) ... ok
+test_json_round_trip_and_missing_file (test_campus_resource_management.CampusResourceTests.test_json_round_trip_and_missing_file) ... ok
+test_menu_autosaves_before_interrupted_exit (test_campus_resource_management.CampusResourceTests.test_menu_autosaves_before_interrupted_exit) ... ok
+test_menu_handles_interrupts_at_main_and_quantity_prompts (test_campus_resource_management.CampusResourceTests.test_menu_handles_interrupts_at_main_and_quantity_prompts) ... ok
+test_menu_handles_invalid_input_and_loops_until_exit (test_campus_resource_management.CampusResourceTests.test_menu_handles_invalid_input_and_loops_until_exit) ... ok
+test_partial_and_full_returns_preserve_history (test_campus_resource_management.CampusResourceTests.test_partial_and_full_returns_preserve_history) ... ok
+test_positive_integer_validation (test_campus_resource_management.CampusResourceTests.test_positive_integer_validation) ... ok
+test_rejected_requests_do_not_change_saved_data (test_campus_resource_management.CampusResourceTests.test_rejected_requests_do_not_change_saved_data) ... ok
+test_report_identifies_all_tied_leaders (test_campus_resource_management.CampusResourceTests.test_report_identifies_all_tied_leaders) ... ok
+test_report_uses_current_loans_rather_than_historical_borrowings (test_campus_resource_management.CampusResourceTests.test_report_uses_current_loans_rather_than_historical_borrowings) ... ok
+test_report_with_no_loans_or_empty_inventory (test_campus_resource_management.CampusResourceTests.test_report_with_no_loans_or_empty_inventory) ... ok
+test_required_demonstration (test_campus_resource_management.CampusResourceTests.test_required_demonstration) ... ok
+test_starting_states_are_independent (test_campus_resource_management.CampusResourceTests.test_starting_states_are_independent) ... ok
+test_unknown_fellow_and_resource_rejected (test_campus_resource_management.CampusResourceTests.test_unknown_fellow_and_resource_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.018s
+
+OK
+
+JSON persistence evidence: two separate processes using a temporary file.
+
+First session input: 3, F001, R001, 2, 8
+Command: python3 /home/student/resource/src/A1_source_code.py --data persistence_check.json
+
+Campus Resource Management System
+Starting with assessment inventory.
+Data file: persistence_check.json
+
+===== Learn2Earn Resource Manager =====
+1. List resources
+2. Add resource
+3. Borrow
+4. Return
+5. Search by name
+6. Filter by category
+7. Report
+8. Exit
+
+Choose an option (1-8): Fellow ID: Resource ID: Quantity: Ada (F001) borrowed 2 Laptop(s). Available now: 8.
+Saved data to persistence_check.json.
+
+===== Learn2Earn Resource Manager =====
+1. List resources
+2. Add resource
+3. Borrow
+4. Return
+5. Search by name
+6. Filter by category
+7. Report
+8. Exit
+
+Choose an option (1-8): Saved data to persistence_check.json.
+Goodbye!
+
+Second session input: 1, 8
+Command: python3 /home/student/resource/src/A1_source_code.py --data persistence_check.json
+
+Campus Resource Management System
+Loaded saved inventory and loans.
+Data file: persistence_check.json
+
+===== Learn2Earn Resource Manager =====
+1. List resources
+2. Add resource
+3. Borrow
+4. Return
+5. Search by name
+6. Filter by category
+7. Report
+8. Exit
+
+Choose an option (1-8): ID      Name            Category        Total Available
+R001    Laptop          Electronics        10         8
+R002    Keyboard        Accessories         5         5
+R003    Headset         Accessories         3         3
+
+===== Learn2Earn Resource Manager =====
+1. List resources
+2. Add resource
+3. Borrow
+4. Return
+5. Search by name
+6. Filter by category
+7. Report
+8. Exit
+
+Choose an option (1-8): Saved data to persistence_check.json.
+Goodbye!

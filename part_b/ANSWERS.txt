@@ -1,0 +1,90 @@
+PART B — One-hour technical assessment (30 marks)
+Six questions, 5 marks each.
+
+B1. Trace the code and explain the output
+
+The output is:
+[4, 12]
+
+For item = 2, the condition is false, so 2 * 2 = 4 is appended.
+For item = 4, item % 4 == 0 is true, so continue skips the append.
+For item = 6, the condition is false, so 6 * 2 = 12 is appended.
+Therefore, result contains [4, 12].
+
+B2. Diagnose and repair a borrowing bug
+
+The function reduces stock before checking whether enough stock exists. A rejected request still changes inventory and can leave availability negative. For example, requesting 4 when only 3 are available leaves -1.
+
+The corrected function validates the request before changing stock:
+
+def borrow(resource, quantity):
+    if type(quantity) is not int or quantity <= 0:
+        return "Quantity must be a positive integer"
+
+    if quantity > resource["available"]:
+        return "Not enough stock"
+
+    resource["available"] -= quantity
+    return "Success"
+
+Rejected requests leave stock unchanged. Checking that quantity is a positive integer also prevents negative quantities from increasing stock.
+
+B3. Aggregate transaction data
+
+def totals_per_fellow(transactions):
+    totals = {}
+
+    for transaction in transactions:
+        fellow = transaction["fellow"]
+        quantity = transaction["quantity"]
+        totals[fellow] = totals.get(fellow, 0) + quantity
+
+    return totals
+
+print(totals_per_fellow(transactions))
+
+Output:
+{'Ada': 5, 'John': 6, 'Grace': 1}
+
+The function loops through all transactions and adds each quantity to the corresponding fellow's total. totals.get(fellow, 0) provides zero when a fellow first appears. No results are hardcoded.
+
+B4. Mutating a list during iteration
+
+No, the code does not always remove every unavailable resource. Removing an element shifts the remaining elements while the loop continues to the next index.
+
+After Laptop is removed, Mouse shifts to index 0. The loop advances to index 1, which now contains Keyboard, so Mouse is skipped.
+
+The original output is:
+[{'name': 'Mouse', 'available': 0}, {'name': 'Keyboard', 'available': 3}]
+
+A reliable correction is:
+
+resources[:] = [
+    resource
+    for resource in resources
+    if resource["available"] != 0
+]
+print(resources)
+
+The corrected output is:
+[{'name': 'Keyboard', 'available': 3}]
+
+The comprehension builds a filtered list before replacing the original list's contents, so no elements are skipped.
+
+B5. Reason about simultaneous requests
+
+Separate stock checks and updates can cause a race condition. Both requests may read five available laptops and each approve four before either updates stock. This could issue eight laptops even though only five exist.
+
+Use a shared lock around the stock check, stock update and loan recording. Only one request can perform these operations at a time. The first request receives four laptops and leaves one. The second then sees only one available and is rejected.
+
+For multiple application processes, use a database transaction with appropriate locking or an atomic conditional update to prevent overselling.
+
+B6. Defend your own implementation
+
+Draft based on the implementation and its tests. Check that (a) reflects your experience. For (b), describe a bug you actually encountered; the example below is a tested bug scenario, not a verified account of development history.
+
+(a) The most challenging feature was tracking each fellow's outstanding loans while keeping inventory accurate. I solved it by recording successful BORROW and RETURN transactions. The on_loan() function subtracts returns from borrowings for the selected fellow and resource. Before accepting a return, the system checks this balance to prevent fellows from returning more than they borrowed.
+
+(b) A bug scenario I tested was counting historical borrowings without subtracting returns, which would overstate current loans. I checked this by borrowing items, returning some and verifying the reported balance. The implementation subtracts return quantities from borrow quantities, and a regression test checks that the report uses current loans.
+
+(c) My first improvement would be replacing JSON storage with a transactional database. The current JSON file has no locking, so simultaneous processes can overwrite each other's changes. Database transactions would keep stock updates and loan records consistent when 500 fellows use the system.

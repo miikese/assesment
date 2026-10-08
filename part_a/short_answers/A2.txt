@@ -1,0 +1,26 @@
+Command: python3 A1.py --demo
+1. F001 borrowed 2 Laptop; available=8
+2. F002 borrowed 3 Keyboard; available=2
+3. F001 returned 1 Laptop; available=9
+4. F003, R003, quantity 4: Insufficient stock. State unchanged.
+5. F002, R002, quantity 4: Return exceeds fellow's current loan. State unchanged.
+6. Search LAPtop:
+ID Name Category Total Available
+R001 Laptop Electronics 10 9
+7. Report:
+Total: 18; Available: 14; Borrowed: 4
+Low stock: Keyboard (2)
+Most borrowed: Keyboard (3 units each)
+Extra test, quantity abc: Quantity must be a positive integer. State unchanged.
+
+JSON persistence: two separate processes using a fresh persistence_check.json.
+Both commands: python3 A1.py --data persistence_check.json
+Session 1 inputs: 3, F001, R001, 2, 8.
+Actual output excerpt:
+Option: Fellow ID: Resource ID: Quantity: F001 borrowed 2 Laptop; available=8
+Session 2 inputs: 1, 7, 8.
+Actual output excerpts:
+Loaded saved inventory and loans.
+R001 Laptop Electronics 10 8
+Option: Total: 18; Available: 16; Borrowed: 2
+Exit status: 0 for the demonstration and both persistence sessions.

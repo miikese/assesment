@@ -1,0 +1,5 @@
+default_state() creates starting data. add_resource() rejects duplicate IDs. borrow() validates IDs, quantity and stock before recording a loan. return_resource() checks current holdings and restores stock. search_by_name() ignores case; filter_by_category() filters categories. print_report() shows totals, low stock and all tied leaders. menu() loops until exit.
+
+Inventory is a list of resource dictionaries with id, name, category, total and available. Fellows map IDs to names. Loan records contain type, fellow_id, resource_id and quantity. Current loans equal borrowings minus returns; rejected requests leave state unchanged.
+
+save_state() and load_state() persist/reload JSON. Limitation: concurrent users can overwrite the same file because there is no locking.
